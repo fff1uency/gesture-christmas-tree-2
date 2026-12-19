@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- 手机端 UI 压缩：避免面板挡住树 ---------- */
+@media (max-width: 720px), (pointer: coarse) {
+  .intro-panel {
+    padding: 8px 10px !important;
+    max-width: 46vw;
+    border-radius: 10px;
+  }
+  .intro-panel h1 {
+    font-size: 15px !important;
+    line-height: 1.2;
+  }
+  .intro-panel .mt-2 { margin-top: 4px !important; font-size: 10px !important; }
+  .intro-panel .text-xl { font-size: 12px !important; }
+  .intro-panel .mt-3 { display: none; }
+  .control-panel { gap: 4px !important; max-width: 50vw; }
+  .control-panel button { padding: 6px 9px !important; font-size: 10px !important; }
+  .control-panel .max-w-\[280px\] { max-width: 48vw !important; }
+  .control-panel .text-xs { font-size: 9px !important; }
+  .control-panel .text-\[10px\] { font-size: 9px !important; }
+  .control-panel .px-4 { padding-left: 9px !important; padding-right: 9px !important; }
+  .control-panel .py-2 { padding-top: 5px !important; padding-bottom: 5px !important; }
+}
+
+/* 手机端隐藏巨型 MERRY CHRISTMAS，避免盖住整棵树 */
+@media (max-width: 720px), (pointer: coarse) {
+  .merry-banner { display: none !important; }
+}
+
+/* ---------- 摄像头画面：默认移出视口保活，避免 display:none 导致停止解码 ---------- */
+.camera-feed {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 320px;
+  height: 240px;
+  opacity: 0.01;
+  pointer-events: none;
+  transform: scaleX(-1);
+  background: #000;
+}
+.camera-feed.on {
+  left: 12px;
+  top: auto;
+  bottom: 16px;
+  width: 200px;
+  height: auto;
+  max-height: 30vh;
+  object-fit: cover;
+  opacity: 1;
+  z-index: 60;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .camera-feed.on {
+    left: 10px;
+    bottom: 86px;
+    width: 144px;
+  }
+}
+
+/* ---------- 应用内浏览器提示条 ---------- */
+.app-browser-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 94vw;
+  padding: 8px 10px 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  background: rgba(22, 16, 0, 0.92);
+  color: #ffe08a;
+  font-family: sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.app-browser-hint button {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ffd700;
+  background: rgba(255, 215, 0, 0.14);
+  color: #ffd700;
+  font-size: 11px;
+  font-weight: bold;
+}
+.app-browser-hint button.close {
+  padding: 2px 8px;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #999;
+  font-size: 15px;
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .app-browser-hint {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: 94vw;
+    font-size: 10px;
+  }
+}
+
+/* ---------- 整页背景：等比铺满、居中、不重复，带轻微遮罩 ---------- */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  filter: brightness(0.56) contrast(1.06) saturate(0.9);
+  pointer-events: none;
+}
+.page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0.5) 100%);
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .page-bg { background-position: 58% center; }
+}

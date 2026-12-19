@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gesture Christmas Tree</title>
+      <!-- 全部本地资源：原版从 cdnjs / cdn.jsdelivr.net 拉取，国内不可达 -->
+    <script src="./mediapipe/camera_utils.js"></script>
+    <script src="./mediapipe/drawing_utils.js"></script>
+    <script src="./mediapipe/hands.js"></script>
+    <script>
+      // Ensure Camera is available globally
+      window.addEventListener('load', () => {
+        if (typeof Camera === 'undefined' && typeof window.Camera === 'undefined') {
+          console.warn('MediaPipe Camera not found in expected location');
+        }
+      });
+    </script>
+    <style>
+      body { margin: 0; overflow: hidden; background-color: #050505; }
+    </style>
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
